@@ -1486,6 +1486,14 @@ footer a:hover {
   margin: 0 auto 2.5rem;
 }
 
+.plans-per-student {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--teal-dark);
+}
+
 .plans-subtitle {
   color: var(--text-muted);
   font-size: 1.02rem;
@@ -1749,8 +1757,17 @@ footer a:hover {
   font-family: var(--font-serif);
   font-size: clamp(1.35rem, 3vw, 1.75rem);
   color: var(--teal-dark);
-  margin-bottom: 1rem;
+  margin-bottom: 0.45rem;
   text-align: center;
+}
+
+.payment-per-student {
+  text-align: center;
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--teal-dark);
 }
 
 .payment-lead {
@@ -2235,35 +2252,80 @@ footer a {
   color: var(--accent);
 }
 
-/* —— Float WhatsApp —— */
-#btn-whatsapp-float {
+/* —— Float social (WhatsApp + Instagram) —— */
+.float-social {
   position: fixed;
-  bottom: 5.5rem;
-  right: 1.25rem;
+  right: 1rem;
+  bottom: 4.75rem;
   z-index: 998;
-  width: 56px;
-  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.float-social__btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--whatsapp);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  text-decoration: none;
   transition: transform 0.2s ease;
 }
 
-#btn-whatsapp-float:hover {
-  transform: scale(1.06);
+.float-social__btn:hover {
+  transform: scale(1.05);
+}
+
+.float-social__btn--whatsapp {
+  background: var(--whatsapp);
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+}
+
+.float-social__btn--instagram {
+  background: linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4);
+  box-shadow: 0 4px 14px rgba(221, 42, 123, 0.35);
+}
+
+.float-social__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.55);
+  pointer-events: none;
+  z-index: -1;
+  animation: float-whatsapp-pulse 1.35s ease-out infinite;
+}
+
+@keyframes float-whatsapp-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-social__pulse {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 #btnTop {
   position: fixed;
-  bottom: 1.25rem;
-  right: 1.25rem;
+  bottom: 1.1rem;
+  right: 1rem;
   z-index: 998;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: none;
   background: var(--teal);
@@ -2273,6 +2335,7 @@ footer a {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  font-size: 0.9rem;
 }
 
 #btnTop.show {
