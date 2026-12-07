@@ -2256,7 +2256,7 @@ footer a {
 .float-social {
   position: fixed;
   right: 1rem;
-  bottom: 4.75rem;
+  bottom: 4.4rem;
   z-index: 998;
   display: flex;
   flex-direction: column;
@@ -2266,8 +2266,8 @@ footer a {
 
 .float-social__btn {
   position: relative;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   color: #fff;
   display: flex;
@@ -2301,6 +2301,11 @@ footer a {
   animation: float-whatsapp-pulse 1.35s ease-out infinite;
 }
 
+.float-social__pulse--instagram {
+  background: rgba(221, 42, 123, 0.5);
+  animation-delay: 0.65s;
+}
+
 @keyframes float-whatsapp-pulse {
   0% {
     transform: scale(1);
@@ -2324,8 +2329,8 @@ footer a {
   bottom: 1.1rem;
   right: 1rem;
   z-index: 998;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: none;
   background: var(--teal);
